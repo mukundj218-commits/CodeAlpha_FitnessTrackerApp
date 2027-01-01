@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness Tracker App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Fitness Tracker</h1>
+        <p class="subtitle">Track your daily workouts, steps &amp; calories</p>
+      </div>
+      <span id="todayLabel" class="date-pill"></span>
+    </header>
+
+    <!-- Daily Summary Cards -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Steps Today</span>
+          <span id="stepsPercent" class="stat-percent">0%</span>
+        </div>
+        <div class="stat-value"><span id="todaySteps">0</span> <small>/ 8,000</small></div>
+        <div class="progress-track">
+          <div id="stepsBar" class="progress-fill steps-fill"></div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Calories Burned</span>
+          <span id="caloriesPercent" class="stat-percent">0%</span>
+        </div>
+        <div class="stat-value"><span id="todayCalories">0</span> <small>/ 500 kcal</small></div>
+        <div class="progress-track">
+          <div id="caloriesBar" class="progress-fill calories-fill"></div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Active Time</span>
+          <span id="durationPercent" class="stat-percent">0%</span>
+        </div>
+        <div class="stat-value"><span id="todayDuration">0</span> <small>/ 45 min</small></div>
+        <div class="progress-track">
+          <div id="durationBar" class="progress-fill duration-fill"></div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Workouts Logged</span>
+          <span class="stat-percent">Today</span>
+        </div>
+        <div class="stat-value"><span id="todayWorkouts">0</span> <small>sessions</small></div>
+        <p class="stat-note">Stay consistent every day</p>
+      </div>
+    </section>
+
+    <!-- Main Grid: Weekly Graph + Log Form -->
+    <div class="main-grid">
+      <!-- Weekly Progress Chart -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Weekly Progress (Last 7 Days)</h2>
+          <select id="metricSelect" class="select-input">
+            <option value="calories">Calories (kcal)</option>
+            <option value="steps">Steps</option>
+            <option value="duration">Workout Time (min)</option>
+          </select>
+        </div>
+        <div id="weeklyChart" class="chart-container"></div>
+      </section>
+
+      <!-- Log Activity Form -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Log Activity</h2>
+        </div>
+        <form id="activityForm" class="activity-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dateInput">Date</label>
+              <input type="date" id="dateInput" required />
+            </div>
+            <div class="form-group">
+              <label for="typeInput">Exercise Type</label>
+              <select id="typeInput" required>
+                <option value="Running">Running</option>
+                <option value="Walking">Walking</option>
+                <option value="Cycling">Cycling</option>
+                <option value="Gym Workout">Gym Workout</option>
+                <option value="Yoga">Yoga</option>
+                <option value="HIIT">HIIT</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row three-col">
+            <div class="form-group">
+              <label for="stepsInput">Steps</label>
+              <input type="number" id="stepsInput" min="0" placeholder="e.g. 3000" value="0" required />
+            </div>
+            <div class="form-group">
+              <label for="durationInput">Time (min)</label>
+              <input type="number" id="durationInput" min="1" placeholder="e.g. 30" required />
+            </div>
+            <div class="form-group">
+              <label for="caloriesInput">Calories</label>
+              <input type="number" id="caloriesInput" min="1" placeholder="e.g. 250" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">+ Add Activity</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Recent Activities -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Activity History</h2>
+        <span id="totalCount" class="count-badge">0 entries</span>
+      </div>
+      <div id="activityList" class="activity-list"></div>
+      <p id="emptyState" class="empty-state hidden">No activities logged yet. Add your first workout above!</p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
